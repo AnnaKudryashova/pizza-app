@@ -1,0 +1,31 @@
+{
+    "name": "pizza-app",
+    "version": "1.0.0",
+    "description": "Pizza Production Backend Service using Fastify",
+    "main": "index.js",
+    "scripts": {
+        "test": "vitest"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/AnnaKudryashova/pizza-app.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/AnnaKudryashova/pizza-app/issues"
+    },
+    "homepage": "https://github.com/AnnaKudryashova/pizza-app#readme",
+    "dependencies": {
+        "fastify": "^5.8.2",
+        "zod": "^4.3.6"
+    },
+    "devDependencies": {
+        "@types/jest": "^30.0.0",
+        "@types/node": "^25.5.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.0"
+    }
+}
