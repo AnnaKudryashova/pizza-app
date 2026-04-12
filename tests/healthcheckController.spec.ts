@@ -1,5 +1,6 @@
 import { FastifyInstance } from 'fastify';
 import { createApp } from '../src/app';
+import { beforeAll, afterAll, describe, it, expect } from 'vitest';
 
 describe('healthcheck', () => {
     let app: FastifyInstance;
