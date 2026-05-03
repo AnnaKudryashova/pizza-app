@@ -1,13 +1,23 @@
 import fastify from 'fastify';
 import { registerHealthcheckController } from './controllers/healthcheckController';
-import { registerPizzaIngredientsController } from './controllers/pizzaIngredientsController';
+import { registerShipmentController } from './controllers/shipmentController';
 import { errorHandler } from './infrastructure/errorHandler';
+import { ShipmentRepository } from './repositories/shipmentRepository';
+import { ShipmentService } from './services/shipmentService';
+import { WorkingHoursValidationStrategy } from './services/shipments/strategies/WorkingHoursValidationStrategy';
+import { MinimumUnitsValidationStrategy } from './services/shipments/strategies/MinimumUnitsValidationStrategy';
+import { db } from './db/db';
 
 export function createApp() {
     const app = fastify();
 
+    const shipmentRepository = new ShipmentRepository(db);
+    const shipmentService = new ShipmentService(shipmentRepository, [
+        new WorkingHoursValidationStrategy(),
+        new MinimumUnitsValidationStrategy(),
+    ]);
     registerHealthcheckController(app);
-    registerPizzaIngredientsController(app);
+    registerShipmentController(app, shipmentService);
     app.setErrorHandler(errorHandler);
 
     return app;
