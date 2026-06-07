@@ -1,40 +1,23 @@
 {
-    "name": "pizza-app",
+    "name": "pizza-app-monorepo",
     "version": "1.0.0",
-    "description": "Pizza Production Backend Service using Fastify",
-    "main": "index.js",
+    "private": true,
     "scripts": {
-        "build": "tsc",
-        "dev": "tsx src/index.ts",
-        "test": "vitest",
-        "migrate": "tsx src/db/migrate.ts",
-        "drizzle:generate": "drizzle-kit generate"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/AnnaKudryashova/pizza-app.git"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "ISC",
-    "bugs": {
-        "url": "https://github.com/AnnaKudryashova/pizza-app/issues"
-    },
-    "homepage": "https://github.com/AnnaKudryashova/pizza-app#readme",
-    "dependencies": {
-        "dotenv": "^16.3.1",
-        "drizzle-orm": "^0.45.2",
-        "fastify": "^5.8.2",
-        "pg": "^8.20.0",
-        "zod": "^4.3.6"
+        "dev": "pnpm -r --parallel start",
+        "ordering:start": "pnpm --filter ordering-service start",
+        "production:start": "pnpm --filter production-service start",
+        "test": "vitest"
     },
     "devDependencies": {
-        "@types/jest": "^30.0.0",
-        "@types/node": "^25.6.0",
-        "@types/pg": "^8.20.0",
-        "drizzle-kit": "^0.31.10",
-        "ts-node": "^10.9.2",
-        "typescript": "^5.9.3",
-        "vitest": "^4.1.0"
+        "@lokalise/fastify-api-contracts": "^5.3.1",
+        "dotenv": "^16.6.1",
+        "drizzle-orm": "^0.36.4",
+        "fastify": "^5.8.5",
+        "fastify-type-provider-zod": "^6.1.0",
+        "pg": "^8.13.1",
+        "pizza-schemas": "workspace:*",
+        "tsx": "^4.7.0",
+        "vitest": "^2.0.0",
+        "zod": "^4.4.2"
     }
 }

@@ -1,0 +1,10 @@
+{
+    "name": "pizza-schemas",
+    "version": "1.0.0",
+    "main": "src/PizzaContract.ts",
+    "types": "src/PizzaContract.ts",
+    "dependencies": {
+        "@lokalise/api-contracts": "^6.9.0",
+        "zod": "^4.4.2"
+    }
+}

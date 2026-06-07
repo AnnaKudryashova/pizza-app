@@ -1,0 +1,19 @@
+{
+    "name": "ordering-service",
+    "version": "1.0.0",
+    "scripts": {
+        "start": "tsx src/server.ts",
+        "test": "vitest"
+    },
+    "dependencies": {
+        "fastify": "^5.0.0",
+        "fastify-type-provider-zod": "^6.1.0",
+        "@lokalise/fastify-api-contracts": "^5.3.1",
+        "pizza-schemas": "workspace:*",
+        "zod": "^4.4.2"
+    },
+    "devDependencies": {
+        "tsx": "^4.7.0",
+        "@types/node": "^20.0.0"
+    }
+}

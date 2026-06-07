@@ -1,0 +1,17 @@
+{
+    "name": "production-service",
+    "version": "1.0.0",
+    "scripts": {
+        "start": "tsx src/index.ts"
+    },
+    "dependencies": {
+        "fastify": "^5.0.0",
+        "undici": "^8.2.0",
+        "@lokalise/backend-http-client": "^10.3.0",
+        "pizza-schemas": "workspace:*",
+        "dotenv": "^16.3.0",
+        "drizzle-orm": "^0.36.4",
+        "pg": "^8.13.1",
+        "zod": "^4.4.2"
+    }
+}
