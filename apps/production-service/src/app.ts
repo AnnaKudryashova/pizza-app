@@ -8,6 +8,7 @@ import { ShipmentService } from './services/shipmentService';
 import { WorkingHoursValidationStrategy } from './services/shipments/strategies/WorkingHoursValidationStrategy';
 import { MinimumUnitsValidationStrategy } from './services/shipments/strategies/MinimumUnitsValidationStrategy';
 import { db } from './db/db';
+import { boss } from './jobs/boss';
 
 export function createApp() {
     const app = fastify({ logger: true });
@@ -21,6 +22,11 @@ export function createApp() {
     registerShipmentController(app, shipmentService);
     registerAvailabilityController(app);
     app.setErrorHandler(errorHandler);
-
+    // debug for manual testing functionality
+    app.post('/debug/expire-now', async (request, reply) => {
+        const jobId = await boss.send('shipments-expiration', null);
+        request.log.info({ jobId }, '[Debug] Expiration job sent');
+        return reply.send({ jobId });
+    });
     return app;
 }
